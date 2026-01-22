@@ -1,0 +1,22 @@
+# Render Blueprint for TruthLens Backend
+# This file can be used to deploy via Render Blueprint
+
+services:
+  - type: web
+    name: truthlens-backend
+    env: node
+    buildCommand: cd backend && npm install
+    startCommand: cd backend && npm start
+    envVars:
+      - key: PORT
+        value: 5000
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false  # Set this in Render dashboard
+      - key: JWT_SECRET
+        sync: false  # Set this in Render dashboard
+      - key: NEWS_API_KEY
+        sync: false  # Set this in Render dashboard (optional)
+      - key: FRONTEND_URL
+        sync: false  # Set this after frontend deployment
